@@ -1,0 +1,3 @@
+<resources>
+    <string name="shortcut_launcher_description">Lets Plus Key Mapper open your assigned shortcut when you press the physical Plus Key without a floating indicator. This service does not read the screen or control touches.</string>
+</resources>

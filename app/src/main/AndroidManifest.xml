@@ -1,0 +1,34 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.pluskey.mapper" android:versionCode="10" android:versionName="1.6.0">
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.READ_LOGS"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
+    <application android:label="Plus Key Mapper" android:icon="@drawable/mapper_icon" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
+        <activity android:name=".MapperActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <activity android:name=".WidgetToggleActivity" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="local.pluskey.mapper.widget"
+            android:theme="@style/WidgetToggleTheme"/>
+        <activity android:name=".UnlockActionActivity" android:exported="false"
+            android:excludeFromRecents="true" android:launchMode="singleTop"
+            android:taskAffinity="local.pluskey.mapper.unlock"
+            android:showWhenLocked="true" android:turnScreenOn="true"/>
+        <receiver android:name=".ListeningWidget" android:exported="false" android:label="Plus Key Listening">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/listening_widget"/>
+        </receiver>
+        <service android:name=".KeyListener" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Listen for local physical Plus Key gestures"/>
+        </service>
+        <service android:name=".ShortcutLauncherService" android:exported="true"
+            android:label="Plus Key overlay-free launches"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/shortcut_launcher"/>
+        </service>
+    </application>
+</manifest>
